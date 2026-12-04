@@ -1,0 +1,13 @@
+Run,Factor changed,Configuration,Epochs,Val RMSE,Final train loss,Final val loss,Time (s),Interpretation
+Baseline 32-16,Baseline,baseline,20,0.837,0.556,0.7,3.7,"Reference run. Still improving at epoch 20, so not fully trained yet"
+8 neurons,Architecture,"{'units': (8,)}",20,0.941,0.827,0.885,3.2,"Underfits - too small, training loss stays high"
+64-32-16,Architecture,"{'units': (64, 32, 16)}",20,0.819,0.401,0.67,3.7,"Slightly better, but the largest train/val gap - starting to overfit"
+Sigmoid,Activation,{'activation': 'sigmoid'},20,0.942,0.876,0.888,3.4,Slower learning - gradients shrink (max 0.25)
+Zeros init,Initialisation,{'init': 'zeros'},20,2.473,6.258,6.117,3.4,"Fails - all neurons identical with zero gradient, only bias learns"
+SGD lr 0.001,Optimiser,{'optimizer': 'sgd'},20,1.118,1.25,1.249,3.2,Much slower than Adam at the same learning rate
+Adam lr 0.1,Learning rate,{'lr': 0.1},20,0.772,0.465,0.596,3.5,"Best in 20 epochs (fast), but jumpy curve and 12% dead ReLU neurons"
+Unscaled inputs,Scaling,{'scaled': False},20,3.257,10.256,10.607,3.5,"Worst run - large-valued features dominate, very slow learning"
+Batch size 32,Batch size,{'batch': 32},20,0.793,0.466,0.629,5.9,Better than 64 (more updates per epoch) but about 55% slower
+L2 0.001,Regularisation,{'l2': 0.001},20,0.826,0.634,0.77,3.9,"Small improvement, keeps weights smaller"
+Dropout 0.2,Regularisation,{'dropout': 0.2},20,0.946,1.427,0.894,3.9,"Worse in 20 epochs - adds noise, baseline was not overfitting yet"
+FINAL (Adam lr 0.1),Selected model,{'lr': 0.1},16,0.762,0.538,0.671,2.4,"Selected model: early stopping at epoch 16, val RMSE 0.762 vs 0.773 for the 50-epoch baseline - only a small gain"
